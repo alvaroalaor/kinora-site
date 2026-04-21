@@ -28,9 +28,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 html { scroll-behavior: smooth; }
-
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--bg);
@@ -40,7 +38,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── TYPOGRAPHY ── */
 h1, h2, h3 { font-family: 'DM Serif Display', serif; line-height: 1.15; }
 h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
 h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
@@ -48,11 +45,10 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
 p { color: var(--soft); font-weight: 300; }
 code { font-family: 'DM Mono', monospace; font-size: 0.82em; color: var(--accent); background: rgba(77,163,255,0.1); padding: 2px 6px; border-radius: 4px; }
 
-/* ── LAYOUT ── */
 .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 section { padding: 100px 0; }
 
-/* ── NAV ── */
+/* NAV */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 20px 24px;
@@ -61,34 +57,22 @@ nav {
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
-.nav-logo {
-  font-family: 'DM Serif Display', serif;
-  font-size: 1.3rem;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: 0.03em;
-}
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--text); text-decoration: none; letter-spacing: 0.03em; }
 .nav-logo span { color: var(--accent); }
 .nav-cta {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 22px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 50px;
-  text-decoration: none;
+  background: var(--accent); color: #fff;
+  font-size: 0.85rem; font-weight: 600;
+  border-radius: 50px; text-decoration: none;
   transition: background 0.2s, transform 0.15s;
 }
 .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
 
-/* ── HERO ── */
+/* HERO */
 .hero {
-  min-height: 100vh;
-  display: flex; align-items: center;
-  padding-top: 80px;
-  position: relative;
-  overflow: hidden;
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: 80px; position: relative; overflow: hidden;
 }
 .hero-grid {
   position: absolute; inset: 0;
@@ -99,9 +83,7 @@ nav {
   mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent);
 }
 .hero-glow {
-  position: absolute;
-  top: 20%; left: 50%;
-  transform: translateX(-50%);
+  position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
   width: 600px; height: 400px;
   background: radial-gradient(ellipse, rgba(77,163,255,0.12) 0%, transparent 70%);
   pointer-events: none;
@@ -111,344 +93,200 @@ nav {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 0.78rem; font-weight: 600;
   letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 28px;
+  color: var(--accent); margin-bottom: 28px;
   padding: 6px 14px;
-  border: 1px solid rgba(77,163,255,0.25);
-  border-radius: 50px;
+  border: 1px solid rgba(77,163,255,0.25); border-radius: 50px;
 }
 .hero-eyebrow::before {
-  content: '';
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2s infinite;
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); animation: pulse 2s infinite;
 }
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 .hero h1 { margin-bottom: 28px; }
 .hero h1 em { font-style: italic; color: var(--accent); }
 .hero-desc {
-  font-size: 1.15rem;
-  max-width: 580px;
-  margin-bottom: 48px;
-  color: var(--soft);
-  font-weight: 300;
-  line-height: 1.7;
+  font-size: 1.15rem; max-width: 580px; margin-bottom: 48px;
+  color: var(--soft); font-weight: 300; line-height: 1.7;
 }
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 10px;
-  padding: 16px 32px;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 600;
-  font-size: 0.95rem;
-  border-radius: 50px;
-  text-decoration: none;
-  transition: all 0.2s;
+  padding: 16px 32px; background: var(--accent); color: #fff;
+  font-weight: 600; font-size: 0.95rem; border-radius: 50px;
+  text-decoration: none; transition: all 0.2s;
   box-shadow: 0 0 40px rgba(77,163,255,0.25);
 }
 .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 0 60px rgba(77,163,255,0.35); }
 .btn-secondary {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 16px 28px;
-  background: transparent;
-  color: var(--soft);
-  font-weight: 500;
-  font-size: 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  text-decoration: none;
-  transition: all 0.2s;
+  padding: 16px 28px; background: transparent; color: var(--soft);
+  font-weight: 500; font-size: 0.9rem;
+  border: 1px solid var(--border); border-radius: 50px;
+  text-decoration: none; transition: all 0.2s;
 }
 .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
 .hero-stats {
   display: flex; gap: 48px; flex-wrap: wrap;
-  margin-top: 80px;
-  padding-top: 48px;
+  margin-top: 80px; padding-top: 48px;
   border-top: 1px solid var(--border);
 }
 .stat-item { }
 .stat-value {
-  font-family: 'DM Mono', monospace;
-  font-size: 1.8rem;
-  font-weight: 500;
-  color: var(--text);
-  display: block;
+  font-family: 'DM Mono', monospace; font-size: 1.8rem; font-weight: 500;
+  color: var(--text); display: block;
 }
-.stat-label {
-  font-size: 0.8rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-top: 4px;
+.stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.4; max-width: 160px; }
+
+<div class="tested-tags">
+  <span>🏃 Corredores de endurance</span>
+  <span>⚽ Futebol feminino de elite</span>
+  <span>🏥 Pacientes em UTI (sepse)</span>
+  <span>🏋️ Multi-esporte (600 atletas)</span>
+  <span>🧠 Bem-estar comportamental</span>
+  <span>💤 Monitoramento noturno</span>
+</div>
+}
+.tested-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tested-tags span {
+  padding: 6px 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 50px; font-size: 0.82rem; color: var(--soft); white-space: nowrap;
 }
 
-/* ── SECTION HEADERS ── */
+/* SECTION HEADERS */
 .section-header { margin-bottom: 64px; }
 .section-eyebrow {
-  display: inline-block;
-  font-size: 0.75rem; font-weight: 600;
+  display: inline-block; font-size: 0.75rem; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 16px;
+  color: var(--accent); margin-bottom: 16px;
 }
 .section-header h2 { margin-bottom: 16px; }
 .section-header p { font-size: 1.05rem; max-width: 560px; }
 
-/* ── PROBLEM SECTION ── */
+/* DETERMINISTIC BANNER */
+.det-banner {
+  background: rgba(77,163,255,0.05);
+  border: 1px solid rgba(77,163,255,0.15);
+  border-radius: 12px;
+  padding: 20px 28px;
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 48px;
+}
+.det-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.det-text strong { display: block; color: var(--text); font-size: 0.95rem; margin-bottom: 4px; }
+.det-text p { font-size: 0.85rem; margin: 0; line-height: 1.6; }
+
+/* PROBLEM */
 .problem { background: var(--bg); }
 .problem-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  margin-top: 48px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
 }
-.problem-card {
-  padding: 36px 32px;
-  background: var(--bg2);
-  transition: background 0.2s;
-}
+.problem-card { padding: 36px 32px; background: var(--bg2); transition: background 0.2s; }
 .problem-card:hover { background: var(--bg3); }
 .problem-card h3 { font-size: 1rem; margin-bottom: 12px; color: var(--muted); font-family: 'DM Mono', monospace; font-weight: 400; }
 .problem-card p { font-size: 0.95rem; line-height: 1.65; }
 
-/* ── SIGNALS ── */
+/* SIGNALS */
 .signals { background: var(--bg2); }
-.signals-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin-top: 16px;
-}
+.signals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 16px; }
 .signal-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 36px 32px;
-  position: relative;
-  overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 36px 32px;
+  position: relative; overflow: hidden;
   transition: border-color 0.2s, transform 0.2s;
 }
 .signal-card:hover { border-color: rgba(77,163,255,0.3); transform: translateY(-2px); }
-.signal-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-}
+.signal-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
 .signal-card.misbie::before { background: linear-gradient(90deg, var(--accent), transparent); }
 .signal-card.temp::before   { background: linear-gradient(90deg, var(--warn), transparent); }
 .signal-card.resp::before   { background: linear-gradient(90deg, var(--good), transparent); }
 .signal-card.ctx::before    { background: linear-gradient(90deg, #B08FFF, transparent); }
-
-.signal-icon {
-  font-size: 1.8rem;
-  margin-bottom: 20px;
-  display: block;
-}
-.signal-tag {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 8px;
-  display: block;
-}
+.signal-icon { font-size: 1.8rem; margin-bottom: 20px; display: block; }
+.signal-tag { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; display: block; }
 .signal-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
 .signal-card p { font-size: 0.9rem; line-height: 1.65; }
+.signal-card ul { margin: 12px 0 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.signal-card ul li { font-size: 0.87rem; color: var(--soft); padding-left: 14px; position: relative; line-height: 1.5; }
+.signal-card ul li::before { content: '·'; position: absolute; left: 0; color: var(--accent); }
 .signal-note {
-  margin-top: 16px;
-  padding: 12px 14px;
+  margin-top: 16px; padding: 12px 14px;
   background: rgba(255,255,255,0.03);
-  border-radius: 8px;
-  font-size: 0.82rem;
-  color: var(--muted);
-  font-style: italic;
+  border-radius: 8px; font-size: 0.82rem; color: var(--muted); font-style: italic;
+}
+.signal-quote {
+  margin-top: 16px; padding: 14px 16px;
+  background: rgba(77,163,255,0.06);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85rem; color: var(--soft); font-style: italic; line-height: 1.5;
 }
 
-/* ── WHAT IT DETECTS ── */
+/* DETECTS */
 .detects { background: var(--bg); }
 .detects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 2px; border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
 }
-.detect-card {
-  padding: 40px 36px;
-  background: var(--bg2);
-  transition: background 0.2s;
-}
+.detect-card { padding: 40px 36px; background: var(--bg2); transition: background 0.2s; }
 .detect-card:hover { background: var(--bg3); }
-.detect-metric {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 12px;
-  display: block;
-}
+.detect-metric { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; display: block; }
 .detect-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
 .detect-card p { font-size: 0.9rem; line-height: 1.65; }
 .detect-value {
   display: inline-flex; align-items: center; gap: 6px;
-  margin-top: 20px;
-  padding: 6px 12px;
-  background: rgba(77,163,255,0.08);
-  border-radius: 6px;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.78rem;
-  color: var(--accent);
+  margin-top: 20px; padding: 6px 12px;
+  background: rgba(77,163,255,0.08); border-radius: 6px;
+  font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--accent);
 }
 
-/* ── REHAB ── */
-.rehab {
-  background: var(--bg2);
-}
-.rehab-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-.rehab-visual {
-  position: relative;
-}
-.rehab-chart {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 28px;
-}
-.chart-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
-  color: var(--muted);
-  margin-bottom: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.chart-bars {
-  display: flex;
-  gap: 6px;
-  align-items: flex-end;
-  height: 100px;
-}
-.bar {
-  flex: 1;
-  border-radius: 4px 4px 0 0;
-  min-height: 8px;
-  transition: opacity 0.2s;
-}
-.bar:hover { opacity: 0.8; }
-.chart-row {
-  display: flex; justify-content: space-between;
-  margin-top: 8px;
-}
+/* REHAB */
+.rehab { background: var(--bg2); }
+.rehab-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.rehab-chart { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+.chart-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.08em; }
+.chart-bars { display: flex; gap: 6px; align-items: flex-end; height: 100px; }
+.bar { flex: 1; border-radius: 4px 4px 0 0; min-height: 8px; }
+.chart-row { display: flex; justify-content: space-between; margin-top: 8px; }
 .chart-day { font-size: 0.68rem; color: var(--muted); font-family: 'DM Mono', monospace; }
-
 .rehab-points { display: flex; flex-direction: column; gap: 24px; margin-top: 20px; }
 .rehab-point { display: flex; gap: 16px; align-items: flex-start; }
-.rehab-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--good);
-  margin-top: 7px;
-  flex-shrink: 0;
-}
+.rehab-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-top: 7px; flex-shrink: 0; }
 .rehab-dot.warn { background: var(--warn); }
 .rehab-dot.bad  { background: var(--bad); }
 .rehab-point p { font-size: 0.92rem; }
 
-/* ── SCIENCE ── */
+/* SCIENCE */
 .science { background: var(--bg); }
-.papers-grid {
-  display: flex; flex-direction: column; gap: 2px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
+.papers-grid { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
 .paper-card {
-  display: grid;
-  grid-template-columns: 80px 1fr auto;
-  gap: 24px;
-  align-items: center;
-  padding: 28px 32px;
-  background: var(--bg2);
-  transition: background 0.2s;
-  text-decoration: none;
+  display: grid; grid-template-columns: 80px 1fr auto;
+  gap: 24px; align-items: center;
+  padding: 28px 32px; background: var(--bg2);
+  transition: background 0.2s; text-decoration: none;
 }
 .paper-card:hover { background: var(--bg3); }
-.paper-num {
-  font-family: 'DM Mono', monospace;
-  font-size: 2rem;
-  color: var(--border);
-  font-weight: 500;
-  line-height: 1;
-}
-.paper-title {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-.paper-meta {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.paper-badge {
-  font-size: 0.72rem;
-  padding: 4px 10px;
-  border-radius: 50px;
-  background: rgba(77,163,255,0.1);
-  color: var(--accent);
-  white-space: nowrap;
-  border: 1px solid rgba(77,163,255,0.2);
-}
+.paper-num { font-family: 'DM Mono', monospace; font-size: 2rem; color: var(--border); font-weight: 500; line-height: 1; }
+.paper-title { font-size: 0.95rem; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.paper-meta { font-size: 0.8rem; color: var(--muted); }
+.paper-badge { font-size: 0.72rem; padding: 4px 10px; border-radius: 50px; background: rgba(77,163,255,0.1); color: var(--accent); white-space: nowrap; border: 1px solid rgba(77,163,255,0.2); }
 .paper-badge.preprint { background: rgba(62,207,168,0.1); color: var(--good); border-color: rgba(62,207,168,0.2); }
+.science-note {
+  margin-top: 16px; padding: 16px 24px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; font-size: 0.82rem; color: var(--muted);
+  font-style: italic;
+}
 
-/* ── DIFF ── */
+/* DIFF */
 .diff { background: var(--bg2); }
-.diff-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 16px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.diff-table th {
-  padding: 20px 24px;
-  text-align: left;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-.diff-table th.highlight {
-  color: var(--accent);
-  background: rgba(77,163,255,0.06);
-}
-.diff-table td {
-  padding: 18px 24px;
-  font-size: 0.9rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
+.diff-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.diff-table th { padding: 20px 24px; text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); background: var(--surface); border-bottom: 1px solid var(--border); }
+.diff-table th.highlight { color: var(--accent); background: rgba(77,163,255,0.06); }
+.diff-table td { padding: 18px 24px; font-size: 0.9rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .diff-table tr:last-child td { border-bottom: none; }
 .diff-table td:first-child { color: var(--soft); font-weight: 500; }
 .diff-table .check { color: var(--good); font-size: 1.1rem; }
@@ -456,65 +294,31 @@ nav {
 .diff-table .partial { color: var(--warn); font-size: 0.85rem; }
 .diff-table .kinora-col { background: rgba(77,163,255,0.04); }
 
-/* ── CTA ── */
-.cta-section {
-  background: var(--bg);
-  text-align: center;
-}
-.cta-inner {
-  max-width: 640px;
-  margin: 0 auto;
-}
+/* CTA */
+.cta-section { background: var(--bg); text-align: center; }
+.cta-inner { max-width: 640px; margin: 0 auto; }
 .cta-section h2 { margin-bottom: 20px; }
 .cta-section p { font-size: 1.05rem; margin-bottom: 48px; }
-.cta-note {
-  margin-top: 24px;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
+.cta-note { margin-top: 24px; font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
 
-/* ── FOOTER ── */
-footer {
-  padding: 48px 0;
-  border-top: 1px solid var(--border);
-  background: var(--bg);
-}
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.footer-logo {
-  font-family: 'DM Serif Display', serif;
-  font-size: 1.1rem;
-  color: var(--text);
-}
+/* FOOTER */
+footer { padding: 48px 0; border-top: 1px solid var(--border); background: var(--bg); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--text); }
 .footer-logo span { color: var(--accent); }
 .footer-meta { font-size: 0.8rem; color: var(--muted); }
 .footer-links { display: flex; gap: 24px; }
 .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--accent); }
 
-/* ── ANIMATIONS ── */
-.fade-in {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* ANIMATIONS */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
 
-/* ── RESPONSIVE ── */
+/* RESPONSIVE */
 @media (max-width: 768px) {
   section { padding: 72px 0; }
-  .problem-grid,
-  .signals-grid,
-  .detects-grid,
-  .rehab-inner { grid-template-columns: 1fr; }
+  .problem-grid, .signals-grid, .detects-grid, .rehab-inner { grid-template-columns: 1fr; }
   .hero-stats { gap: 32px; }
   .paper-card { grid-template-columns: 1fr; gap: 12px; }
   .paper-num { font-size: 1.2rem; }
@@ -528,9 +332,7 @@ footer {
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">Kin<span>ora</span></a>
-  <a href="https://ecko-kinora.onrender.com" class="nav-cta" target="_blank">
-    Acessar o app →
-  </a>
+  <a href="https://ecko-kinora.onrender.com" class="nav-cta" target="_blank">Acessar o app →</a>
 </nav>
 
 <!-- HERO -->
@@ -554,21 +356,32 @@ footer {
       <div class="hero-stats">
         <div class="stat-item">
           <span class="stat-value">AUC 0.934</span>
-          <span class="stat-label">Predição de overtraining</span>
+          <span class="stat-label">Predição de acúmulo de carga antes da queda de desempenho</span>
         </div>
         <div class="stat-item">
           <span class="stat-value">~20s</span>
-          <span class="stat-label">Antecipação acústica ao SpO₂</span>
+          <span class="stat-label">Antecipação acústica da queda de oxigenação durante esforço</span>
         </div>
         <div class="stat-item">
           <span class="stat-value">230k+</span>
-          <span class="stat-label">Observações validadas</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">5 artigos</span>
-          <span class="stat-label">Base científica publicada</span>
+          <span class="stat-label">Observações em diferentes contextos de esforço e recuperação</span>
         </div>
       </div>
+
+      <div class="hero-tested fade-in">
+        <span class="tested-label">Validado em situações reais de esforço</span>
+        <div class="tested-tags">
+          <span>🏃 Corredores de endurance</span>
+          <span>⚽ Futebol feminino de elite</span>
+          <span>🏋️ Musculação e funcional</span>
+          <span>🧘 Pilates e yoga</span>
+          <span>🏥 Pacientes em UTI (sepse)</span>
+          <span>💤 Monitoramento noturno</span>
+          <span>🔄 Reabilitação</span>
+          <span>🏅 Atletas amadores</span>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -608,36 +421,64 @@ footer {
     <div class="section-header fade-in">
       <span class="section-eyebrow">Como funciona</span>
       <h2>Quatro sinais.<br>Um motor determinístico.</h2>
-      <p>Nenhum valor é calculado por IA. Cada métrica deriva de fórmulas auditáveis com base científica publicada. A IA só traduz os números em linguagem.</p>
+      <p>Nenhum valor é calculado por IA. Cada métrica deriva de fórmulas auditáveis com base científica publicada. A IA só traduz os números em linguagem — os cálculos não.</p>
     </div>
+
+    <!-- Banner motor determinístico -->
+    <div class="det-banner fade-in">
+      <div class="det-icon">🔒</div>
+      <div class="det-text">
+        <strong>Motor 100% determinístico</strong>
+        <p>Cada valor calculado pelo Kinora tem uma fórmula explícita, uma referência científica auditável e um histórico de versão. Nada é estimado, gerado ou inferido por modelos de machine learning. Isso é o oposto do que fazem os wearables convencionais.</p>
+      </div>
+    </div>
+
     <div class="signals-grid">
+      <!-- MiSBIE -->
       <div class="signal-card misbie fade-in">
         <span class="signal-icon">🧠</span>
         <span class="signal-tag">Sinal 1</span>
         <h3>MiSBIE — Estado interno</h3>
-        <p>Seis domínios cognitivo-autonômicos avaliados diariamente: foco, energia, humor, estresse, percepção corporal e ritmo biológico. Juntos formam o Recovery Core — a espinha dorsal do sistema.</p>
-        <div class="signal-note">Baseado no framework MiSBIE validado em 239 observações com R²=0.78 para estabilidade térmica.</div>
+        <p>Seis domínios cognitivo-autonômicos avaliados diariamente: foco, energia, humor, estresse, percepção corporal e ritmo biológico.</p>
+        <p style="margin-top:10px;">No Kinora, esses sinais são integrados como indicador funcional do estado interno e da capacidade de recuperação, compondo o Recovery Core do sistema. Reflete o estado funcional do sistema bioenergético e sua capacidade de manter eficiência energética ao longo do tempo.</p>
+        <div class="signal-note">Inspirado em modelos de avaliação bioenergética e adaptado para leitura longitudinal em vida livre. Validado em 239 observações com R²=0.78 para estabilidade térmica (Silva, 2025a). Referência do framework original: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11555495/" target="_blank" style="color:var(--accent);">Picard et al., PMC11555495</a>.</div>
       </div>
+
+      <!-- ΔT -->
       <div class="signal-card temp fade-in">
         <span class="signal-icon">🌡</span>
         <span class="signal-tag">Sinal 2</span>
         <h3>ΔT — Temperatura circadiana</h3>
-        <p>A diferença entre temperatura axilar da manhã e da noite revela se o corpo dissipou corretamente a carga do dia. ΔT positivo indica recuperação incompleta. O Kinora também acompanha o resfriamento pós-esforço.</p>
-        <div class="signal-note">Correlacionado com HRV (r≈0.76) e validado como proxy termométrico de recuperação autonômica em populações livres.</div>
+        <p>A diferença entre temperatura axilar da manhã e da noite mostra como o corpo organizou e dissipou a carga do dia.</p>
+        <p style="margin-top:10px;">ΔT positivo indica acúmulo — o sistema não conseguiu retornar ao estado basal. Essa variação reflete a capacidade celular de lidar com energia térmica, incluindo processos de dissipação como o desacoplamento mitocondrial (UCPs), que regulam calor e eficiência energética.</p>
+        <p style="margin-top:10px;">O Kinora também acompanha o resfriamento pós-esforço, indicando se o corpo consegue reduzir a carga térmica após atividade.</p>
+        <div class="signal-quote">"Se o corpo não dissipa calor, ele não se reorganiza."</div>
+        <div class="signal-note">Correlacionado com HRV (r≈0.76), funcionando como proxy funcional da recuperação autonômica em vida livre.</div>
       </div>
+
+      <!-- Respiração -->
       <div class="signal-card resp fade-in">
         <span class="signal-icon">🫁</span>
         <span class="signal-tag">Sinal 3</span>
         <h3>Respiração — Resposta ao esforço</h3>
-        <p>Análise acústica dos sons respiratórios durante e após o treino. O sistema mede se a respiração se reorganiza entre os blocos ou acumula carga sem recuperar — em janelas de 30 segundos, com detecção de fase manual.</p>
-        <div class="signal-note">Eventos acústicos precedem desaturação de SpO₂ por ~20 segundos. O sistema captura a causa antes da consequência oximétrica.</div>
+        <p>Análise acústica dos sons respiratórios durante e após o treino. O sistema identifica eventos respiratórios e mede quanto tempo sua respiração leva para voltar ao padrão basal.</p>
+        <ul>
+          <li>Se você já pode repetir o esforço sem acumular carga</li>
+          <li>Se está iniciando novas séries ainda em recuperação (sobreposição)</li>
+          <li>Se seu padrão respiratório está estável ou degradando ao longo da sessão</li>
+        </ul>
+        <p style="margin-top:12px;">Na prática, isso evita treinar em cima de fadiga invisível e permite ajustar o esforço no momento certo.</p>
+        <div class="signal-note">Eventos acústicos precedem alterações fisiológicas relacionadas à oxigenação (~20s), permitindo detectar desorganização antes da queda funcional.</div>
       </div>
+
+      <!-- Contexto -->
       <div class="signal-card ctx fade-in">
         <span class="signal-icon">📋</span>
         <span class="signal-tag">Sinal 4</span>
         <h3>Contexto — Carga do dia</h3>
         <p>Horas sedentário, atividades físicas do dia a dia, tempo de tela após as 18h e dor compõem o custo fisiológico real — mesmo nos dias sem treino formal.</p>
-        <div class="signal-note">Tempo de tela associado a aumento de ΔT (+0.19°C/h; p=0.018) e degradação do índice de recuperação (ρ=+0.62, p&lt;0.001).</div>
+        <p style="margin-top:10px;">Atividade física não é um sinal isolado — é a origem da carga analisada pelos outros três sinais. O contexto define a régua de interpretação.</p>
+        <div class="signal-note">Tempo de tela associado a aumento de ΔT (+0.19°C/h; p=0.018) e degradação do índice de recuperação via distúrbio circadiano (ρ=+0.62, p&lt;0.001).</div>
       </div>
     </div>
   </div>
@@ -661,19 +502,19 @@ footer {
       <div class="detect-card">
         <span class="detect-metric">DAC — Dynamic Adaptive Capacity</span>
         <h3>Trajetória adaptativa</h3>
-        <p>O slope do RL ao longo dos eventos: se você está se recuperando mais rápido (slope negativo) ou mais devagar (slope positivo). Um slope positivo persistente é o sinal de que a capacidade adaptativa está sendo esgotada.</p>
+        <p>O slope do RL ao longo dos eventos: se você está se recuperando mais rápido (slope negativo) ou mais devagar (slope positivo). Um slope positivo persistente indica esgotamento da capacidade adaptativa.</p>
         <span class="detect-value">Score 0–100 individualizado</span>
       </div>
       <div class="detect-card">
         <span class="detect-metric">EWS — Early Warning Signals</span>
         <h3>Sinais antecipados</h3>
-        <p>Variância crescente do RL (EWS₁) detectada em 3 datasets independentes antes de qualquer sintoma clínico — com Δτ de +0.28 a +0.56 entre atletas em declínio e estáveis. Lesões aparecem 6-7 semanas depois.</p>
-        <span class="detect-value">p&lt;0.001 em 3 datasets</span>
+        <p>Variância crescente do RL detectada antes de qualquer sintoma clínico — validada em 3 datasets independentes. Lesões em futebol feminino de elite aparecem 6-7 semanas depois do sinal.</p>
+        <span class="detect-value">Δτ +0.28–0.56 · p&lt;0.001</span>
       </div>
       <div class="detect-card">
         <span class="detect-metric">BSI — Baseline Stability Index</span>
         <h3>Estabilidade do padrão</h3>
-        <p>Mede se a respiração (ou qualquer sinal fisiológico) está organizada nos momentos de repouso. BSI baixo indica que o sistema está instável mesmo fora dos eventos — sinal de deterioração silenciosa.</p>
+        <p>Mede se a respiração está organizada nos momentos de repouso entre os esforços. BSI baixo indica que o sistema está instável mesmo fora dos eventos — deterioração silenciosa antes da queda de desempenho.</p>
         <span class="detect-value">Calculado sobre janelas de repouso</span>
       </div>
     </div>
@@ -703,24 +544,24 @@ footer {
           </div>
         </div>
       </div>
-      <div class="rehab-visual fade-in">
+      <div class="fade-in">
         <div class="rehab-chart">
           <div class="chart-label">Recovery State — 14 dias</div>
           <div class="chart-bars">
-            <div class="bar" style="height:62%; background:var(--good);opacity:0.7;"></div>
-            <div class="bar" style="height:68%; background:var(--good);opacity:0.75;"></div>
-            <div class="bar" style="height:55%; background:var(--warn);opacity:0.7;"></div>
-            <div class="bar" style="height:48%; background:var(--warn);opacity:0.75;"></div>
-            <div class="bar" style="height:40%; background:var(--bad);opacity:0.7;"></div>
-            <div class="bar" style="height:35%; background:var(--bad);opacity:0.75;"></div>
-            <div class="bar" style="height:38%; background:var(--bad);opacity:0.7;"></div>
-            <div class="bar" style="height:52%; background:var(--warn);opacity:0.75;"></div>
-            <div class="bar" style="height:60%; background:var(--warn);opacity:0.7;"></div>
-            <div class="bar" style="height:70%; background:var(--good);opacity:0.75;"></div>
-            <div class="bar" style="height:75%; background:var(--good);opacity:0.8;"></div>
-            <div class="bar" style="height:78%; background:var(--good);opacity:0.85;"></div>
-            <div class="bar" style="height:80%; background:var(--good);opacity:0.9;"></div>
-            <div class="bar" style="height:82%; background:var(--good);opacity:1;"></div>
+            <div class="bar" style="height:62%;background:var(--good);opacity:0.7;"></div>
+            <div class="bar" style="height:68%;background:var(--good);opacity:0.75;"></div>
+            <div class="bar" style="height:55%;background:var(--warn);opacity:0.7;"></div>
+            <div class="bar" style="height:48%;background:var(--warn);opacity:0.75;"></div>
+            <div class="bar" style="height:40%;background:var(--bad);opacity:0.7;"></div>
+            <div class="bar" style="height:35%;background:var(--bad);opacity:0.75;"></div>
+            <div class="bar" style="height:38%;background:var(--bad);opacity:0.7;"></div>
+            <div class="bar" style="height:52%;background:var(--warn);opacity:0.75;"></div>
+            <div class="bar" style="height:60%;background:var(--warn);opacity:0.7;"></div>
+            <div class="bar" style="height:70%;background:var(--good);opacity:0.75;"></div>
+            <div class="bar" style="height:75%;background:var(--good);opacity:0.8;"></div>
+            <div class="bar" style="height:78%;background:var(--good);opacity:0.85;"></div>
+            <div class="bar" style="height:80%;background:var(--good);opacity:0.9;"></div>
+            <div class="bar" style="height:82%;background:var(--good);opacity:1;"></div>
           </div>
           <div class="chart-row">
             <span class="chart-day">D1</span>
@@ -730,16 +571,10 @@ footer {
             <span class="chart-day">D14</span>
           </div>
         </div>
-        <div style="margin-top: 16px; display: flex; gap: 20px; justify-content: center;">
-          <div style="display:flex;gap:6px;align-items:center;font-size:0.78rem;color:var(--muted);">
-            <div style="width:10px;height:10px;border-radius:2px;background:var(--good);"></div> Recuperando
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;font-size:0.78rem;color:var(--muted);">
-            <div style="width:10px;height:10px;border-radius:2px;background:var(--warn);"></div> Atenção
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;font-size:0.78rem;color:var(--muted);">
-            <div style="width:10px;height:10px;border-radius:2px;background:var(--bad);"></div> Acúmulo
-          </div>
+        <div style="margin-top:16px;display:flex;gap:20px;justify-content:center;">
+          <div style="display:flex;gap:6px;align-items:center;font-size:0.78rem;color:var(--muted);"><div style="width:10px;height:10px;border-radius:2px;background:var(--good);"></div>Recuperando</div>
+          <div style="display:flex;gap:6px;align-items:center;font-size:0.78rem;color:var(--muted);"><div style="width:10px;height:10px;border-radius:2px;background:var(--warn);"></div>Atenção</div>
+          <div style="display:flex;gap:6px;align-items:center;font-size:0.78rem;color:var(--muted);"><div style="width:10px;height:10px;border-radius:2px;background:var(--bad);"></div>Acúmulo</div>
         </div>
       </div>
     </div>
@@ -759,7 +594,7 @@ footer {
         <div class="paper-num">01</div>
         <div>
           <div class="paper-title">Recovery Latency as a Dynamic Biomarker of Adaptive Capacity</div>
-          <div class="paper-meta">Silva AA · SportRxiv · 2026 · 230k+ observações · AUC=0.934 para overtraining · r=0.631 com cortisol</div>
+          <div class="paper-meta">Silva AA · SportRxiv · 2026 · 230k+ observações · AUC=0.934 · r=0.631 com cortisol · r=−0.644 com HRV</div>
         </div>
         <span class="paper-badge preprint">Preprint</span>
       </a>
@@ -767,7 +602,7 @@ footer {
         <div class="paper-num">02</div>
         <div>
           <div class="paper-title">Seasonal Photoperiod Modulates Recovery Kinetics in Endurance Athletes</div>
-          <div class="paper-meta">Silva AA · Research Square · 2026 · 11.915 eventos · U-shaped · ótimo em 11.6h de fotoperíodo</div>
+          <div class="paper-meta">Silva AA · Research Square · 2026 · 11.915 eventos · U-shaped · fotoperíodo ótimo 11.6h</div>
         </div>
         <span class="paper-badge preprint">Preprint</span>
       </a>
@@ -775,14 +610,14 @@ footer {
         <div class="paper-num">03</div>
         <div>
           <div class="paper-title">Recovery Latency Trajectories Before Injury in Elite Women's Football</div>
-          <div class="paper-meta">Silva AA · Zenodo · 2026 · Sinal 6-7 semanas antes da lesão · 3.616 eventos</div>
+          <div class="paper-meta">Silva AA · Zenodo · 2026 · Sinal 6–7 semanas antes da lesão · 3.616 eventos · 49 atletas</div>
         </div>
         <span class="paper-badge preprint">Preprint</span>
       </a>
       <a href="https://doi.org/10.21203/rs.3.rs-9108092/v1" target="_blank" class="paper-card">
         <div class="paper-num">04</div>
         <div>
-          <div class="paper-title">Temporal Dynamics of Recovery Latency Reveal Early Warning Signals</div>
+          <div class="paper-title">Temporal Dynamics of Recovery Latency Reveal Early Warning Signals of Loss of Physiological Resilience</div>
           <div class="paper-meta">Silva AA · Research Square · 2026 · EWS em 3 datasets · Δτ=+0.281–0.556 · p&lt;0.001</div>
         </div>
         <span class="paper-badge preprint">Preprint</span>
@@ -791,10 +626,13 @@ footer {
         <div class="paper-num">05</div>
         <div>
           <div class="paper-title">Daily Axillary Temperature ΔT and Cognitive–Autonomic Patterns in Free-Living Adults</div>
-          <div class="paper-meta">Silva AA · medRxiv · 2025 · 239 observações · R²=0.78 · k-means silhouette=0.75</div>
+          <div class="paper-meta">Silva AA · medRxiv · 2025 · 239 observações · 3 fenótipos · R²=0.78 · silhouette=0.75</div>
         </div>
         <span class="paper-badge preprint">Preprint</span>
       </a>
+    </div>
+    <div class="science-note fade-in">
+      Pesquisa adicional em andamento. Publicação pendente de processo de propriedade intelectual.
     </div>
   </div>
 </section>
@@ -830,7 +668,7 @@ footer {
             <td class="kinora-col"><span class="check">✓</span></td>
           </tr>
           <tr>
-            <td>Análise acústica respiratória</td>
+            <td>Análise acústica respiratória sob esforço</td>
             <td><span class="cross">✗</span></td>
             <td><span class="cross">✗</span></td>
             <td class="kinora-col"><span class="check">✓</span></td>
@@ -842,7 +680,13 @@ footer {
             <td class="kinora-col"><span class="check">✓</span></td>
           </tr>
           <tr>
-            <td>DAC slope (trajetória adaptativa)</td>
+            <td>DAC slope (trajetória adaptativa longitudinal)</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+            <td class="kinora-col"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Motor determinístico com fórmulas auditáveis</td>
             <td><span class="cross">✗</span></td>
             <td><span class="cross">✗</span></td>
             <td class="kinora-col"><span class="check">✓</span></td>
@@ -860,10 +704,10 @@ footer {
             <td class="kinora-col"><span class="check">Não — só o celular</span></td>
           </tr>
           <tr>
-            <td>Base científica publicada</td>
+            <td>Base científica publicada com DOI</td>
             <td><span class="partial">Parcial</span></td>
             <td><span class="partial">Parcial</span></td>
-            <td class="kinora-col"><span class="check">5 artigos com DOI</span></td>
+            <td class="kinora-col"><span class="check">5 artigos públicos</span></td>
           </tr>
         </tbody>
       </table>
@@ -882,7 +726,8 @@ footer {
         Acessar o Kinora →
       </a>
       <p class="cta-note">
-        Motor determinístico · Dados anônimos · Sem upload de áudio bruto · Código auditável
+        Motor determinístico — cada valor tem fórmula e referência científica auditável.<br>
+        <span style="font-size:0.75rem;">O texto de retorno é gerado por IA com base nos valores calculados. Os cálculos não usam IA.</span>
       </p>
     </div>
   </div>
@@ -900,25 +745,21 @@ footer {
       </div>
       <div class="footer-meta">
         © 2026 Ecko · Álvaro Alaor Silva · ORCID 0009-0005-8288-9476<br>
-        Patente em processo de registro · INPI Brasil
+        Patente em processo de registro · INPI Brasil · Motor determinístico · Sem IA nos cálculos
       </div>
     </div>
   </div>
 </footer>
 
 <script>
-// Scroll animations
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+    if (entry.isIntersecting) entry.target.classList.add('visible');
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-// Stagger children
 document.querySelectorAll('.signals-grid, .detects-grid, .papers-grid, .problem-grid').forEach(grid => {
   grid.querySelectorAll('.fade-in, .signal-card, .detect-card, .paper-card, .problem-card').forEach((child, i) => {
     child.style.transitionDelay = `${i * 0.08}s`;
