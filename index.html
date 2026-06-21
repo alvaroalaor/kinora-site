@@ -138,15 +138,8 @@ nav {
 }
 .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.4; max-width: 160px; }
 
-<div class="tested-tags">
-  <span>🏃 Corredores de endurance</span>
-  <span>⚽ Futebol feminino de elite</span>
-  <span>🏥 Pacientes em UTI (sepse)</span>
-  <span>🏋️ Multi-esporte (600 atletas)</span>
-  <span>🧠 Bem-estar comportamental</span>
-  <span>💤 Monitoramento noturno</span>
-</div>
-}
+.hero-tested { margin-top: 48px; }
+.tested-label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 16px; }
 .tested-tags { display: flex; flex-wrap: wrap; gap: 10px; }
 .tested-tags span {
   padding: 6px 14px;
@@ -166,12 +159,11 @@ nav {
 
 /* DETERMINISTIC BANNER */
 .det-banner {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 20px 24px; margin-bottom: 24px;
   background: rgba(77,163,255,0.05);
   border: 1px solid rgba(77,163,255,0.15);
   border-radius: 12px;
-  padding: 20px 28px;
-  display: flex; align-items: flex-start; gap: 16px;
-  margin-bottom: 48px;
 }
 .det-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
 .det-text strong { display: block; color: var(--text); font-size: 0.95rem; margin-bottom: 4px; }
@@ -332,7 +324,7 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); background: var(-
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">Kin<span>ora</span></a>
-  <a href="https://ecko-kinora.onrender.com" class="nav-cta" target="_blank">Acessar o app →</a>
+  <a href="mailto:alvaroalaor@gmail.com?subject=Acesso%20ao%20Kinora" class="nav-cta">Solicitar acesso →</a>
 </nav>
 
 <!-- HERO -->
@@ -341,14 +333,14 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); background: var(-
   <div class="hero-glow"></div>
   <div class="container">
     <div class="hero-content">
-      <div class="hero-eyebrow">Motor de resiliência biológica</div>
+      <div class="hero-eyebrow">Check-up diário da sua recuperação</div>
       <h1>Você treina, dorme e se alimenta.<br><em>Mas seu corpo está realmente recuperando?</em></h1>
       <p class="hero-desc">
         O Kinora mede quanto tempo seu corpo leva para voltar ao normal após um esforço — e mostra quando você começa a acumular carga fisiológica sem reorganizar temperatura, respiração e estado interno.
       </p>
       <div class="hero-actions">
-        <a href="https://ecko-kinora.onrender.com" class="btn-primary" target="_blank">
-          Começar a entender minha recuperação →
+        <a href="mailto:alvaroalaor@gmail.com?subject=Acesso%20ao%20Kinora" class="btn-primary">
+          Solicitar acesso →
         </a>
         <a href="#science" class="btn-secondary">Ver a ciência</a>
       </div>
@@ -430,6 +422,15 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); background: var(-
       <div class="det-text">
         <strong>Motor 100% determinístico</strong>
         <p>Cada valor calculado pelo Kinora tem uma fórmula explícita, uma referência científica auditável e um histórico de versão. Nada é estimado, gerado ou inferido por modelos de machine learning. Isso é o oposto do que fazem os wearables convencionais.</p>
+      </div>
+    </div>
+
+    <!-- Banner privacidade -->
+    <div class="det-banner fade-in" style="border-color:rgba(62,207,168,0.15);background:rgba(62,207,168,0.04);margin-bottom:48px;">
+      <div class="det-icon">🛡️</div>
+      <div class="det-text">
+        <strong style="color:var(--good);">Seus dados fisiológicos não saem do seu celular</strong>
+        <p>O áudio respiratório é processado localmente — o servidor nunca recebe o som, apenas os derivados numéricos calculados no dispositivo. Sua localização não é armazenada: usamos apenas a latitude para calcular o fotoperíodo circadiano. Nenhum dado é vinculado à sua identidade.</p>
       </div>
     </div>
 
@@ -719,11 +720,11 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); background: var(-
 <section class="cta-section">
   <div class="container">
     <div class="cta-inner fade-in">
-      <span class="section-eyebrow">Acesso gratuito agora</span>
-      <h2>Comece a entender se você está realmente recuperando.</h2>
-      <p>O Kinora é gratuito durante o período de validação. Sem cartão de crédito. Sem instalação — funciona direto no navegador do celular.</p>
-      <a href="https://ecko-kinora.onrender.com" class="btn-primary" target="_blank" style="display:inline-flex;">
-        Acessar o Kinora →
+      <span class="section-eyebrow">Acesso por solicitação</span>
+      <h2>Quer entender se você está realmente recuperando?</h2>
+      <p>O acesso ao Kinora é liberado por solicitação durante o período de validação. Para entrar na lista, solicite acesso pelo e-mail — sem custo.</p>
+      <a href="mailto:alvaroalaor@gmail.com?subject=Acesso%20ao%20Kinora" class="btn-primary" style="display:inline-flex;">
+        Solicitar acesso por e-mail →
       </a>
       <p class="cta-note">
         Motor determinístico — cada valor tem fórmula e referência científica auditável.<br>
@@ -739,8 +740,8 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); background: var(-
     <div class="footer-inner">
       <div class="footer-logo">Kin<span>ora</span> <span style="color:var(--muted);font-family:'DM Sans';font-size:0.85rem;font-weight:300;">by Ecko</span></div>
       <div class="footer-links">
-        <a href="https://ecko-kinora.onrender.com" target="_blank">App</a>
         <a href="#science">Ciência</a>
+        <a href="mailto:alvaroalaor@gmail.com?subject=Acesso%20ao%20Kinora">Solicitar acesso</a>
         <a href="mailto:alvaroalaor@gmail.com">Contato</a>
       </div>
       <div class="footer-meta">
